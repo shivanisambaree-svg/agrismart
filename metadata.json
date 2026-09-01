@@ -1,0 +1,5 @@
+{
+  "name": "AgriSmart Pro Dashboard",
+  "description": "A comprehensive AI-powered farming dashboard with weather alerts, pest detection, and irrigation advice.",
+  "requestFramePermissions": ["camera"]
+}
