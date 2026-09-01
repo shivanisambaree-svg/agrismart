@@ -1,20 +1,85 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# AgriSmart Pro Dashboard
 
-# Run and deploy your AI Studio app
+An AI-powered farming dashboard designed for farmers in Karnataka. It brings together local weather, crop recommendations, pest analysis, irrigation guidance, and farm record keeping in one responsive web app.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/338f66ed-7660-437c-b9fd-ac1790145c10
+- Live weather and seven-day forecast powered by WeatherAPI
+- AI crop suggestions based on the selected location
+- Image-based pest and disease analysis
+- AI irrigation recommendations for a crop and soil type
+- Built-in agricultural assistant chat
+- Farm journal and irrigation records saved in the browser
+- Responsive layout for desktop and mobile
 
-## Run Locally
+## Tech stack
 
-**Prerequisites:**  Node.js
+- React 19 and TypeScript
+- Vite and Express
+- Tailwind CSS
+- WeatherAPI.com
 
+## Prerequisites
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- Node.js 18 or later
+- A WeatherAPI key for live weather data
+
+## Getting started
+
+1. Clone the repository and open the project folder.
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Create a `.env` file from the provided example:
+
+   ```bash
+   copy .env.example .env
+   ```
+
+4. Add your WeatherAPI key to `.env`:
+
+   ```env
+   WEATHER_API_KEY="your_weatherapi_key"
+   ```
+
+5. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+6. Open http://localhost:3000 in your browser.
+
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Starts the Express server with Vite development middleware. |
+| `npm run build` | Creates a production build in `dist/`. |
+| `npm run preview` | Serves the Vite production build for previewing. |
+| `npm run lint` | Runs TypeScript type checking without writing output files. |
+
+## Environment variables
+
+| Variable | Purpose |
+| --- | --- |
+| `WEATHER_API_KEY` | Enables the live weather endpoint at `/api/weather`. |
+| `APP_URL` | Optional hosted application URL. |
+
+Never commit your `.env` file or API keys. The included `.env.example` is safe to commit.
+
+## Data storage
+
+Farm records and journal entries are stored in your browser's local storage. Clearing browser site data will remove them.
+
+## Project structure
+
+```text
+src/          React application and styles
+server.ts     Express server and weather API route
+.env.example  Environment variable template
+```
